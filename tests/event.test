@@ -285,14 +285,13 @@ test event-15.1 {vwait with script} {jim} {
             break
         }
     }]
-    # The vwait script iterates 5 times before break, so it will
-    # cancel the event loop before waiter sets done_waiter
-    # Note that especially on VMs the waiter may run less than 5 times,
-    # so allow a range for the length of $result.
-    set rn [llength $result]
-    if {$rn < 2 || $rn > 5} {
-        error "Expected 2-5 iterations, got $rn"
-    }
-} {}
+
+    # We used to check to see how many times waiter ran
+    # (elements added to $result), but on systems with
+    # a coarse timer, it may run fewer times than expected.
+    # The important thing is that the vwait script runs whenever the event loop is idle
+    # and that it can break out of the loop.
+    set x
+} 5
 
 testreport
