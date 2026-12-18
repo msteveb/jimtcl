@@ -463,7 +463,7 @@ static int JimParseIPv6Address(Jim_Interp *interp, int socktype, const char *hos
 
     if (*hostport == '[') {
         /* This is a numeric ipv6 address */
-        char *pt = strchr(++hostport, ']');
+        const char *pt = strchr(++hostport, ']');
         if (pt) {
             sthost = Jim_StrDupLen(hostport, pt - hostport);
         }
