@@ -7189,14 +7189,8 @@ static void ListRemoveDuplicates(Jim_Obj *listObjPtr, int (*comp)(Jim_Obj **lhs,
         ele[dst] = ele[src];
     }
 
-    /* At end of list, keep the final element unless all elements were kept */
-    dst++;
-    if (dst < listObjPtr->internalRep.listValue.len) {
-        ele[dst] = ele[src];
-    }
-
-    /* Set the new length */
-    listObjPtr->internalRep.listValue.len = dst;
+    /* The last retained element is already at dst. */
+    listObjPtr->internalRep.listValue.len = dst + 1;
 }
 
 /* Sort a list *in place*. MUST be called with a non-shared list. */
@@ -13946,9 +13940,10 @@ badindex:
         retCode = ListSortElements(interp, tmpListObj, &info);
         if (retCode == JIM_OK) {
             resObj = Jim_NewListObj(interp, NULL, 0);
-            /* Now we need to unpack the result back into a flat list */
-            for (i = 0; i < listlen; i += stride) {
-                Jim_ListAppendList(interp, resObj, Jim_ListGetIndex(interp, tmpListObj, i / stride));
+            /* With -unique, fewer groups may remain after sorting. */
+            JimListGetElements(interp, tmpListObj, &listlen, &elements);
+            for (i = 0; i < listlen; i++) {
+                Jim_ListAppendList(interp, resObj, elements[i]);
             }
             Jim_SetResult(interp, resObj);
         }
