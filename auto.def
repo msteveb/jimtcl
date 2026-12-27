@@ -213,9 +213,12 @@ define-append AS_CPPFLAGS -O2 -Wall -D_GNU_SOURCE
 define-append AS_CFLAGS -I.
 define-append AS_CXXFLAGS -I.
 
-# check, but don't add to -cflags
-cc-with {} {
-    cc-check-flags -fno-unwind-tables -fno-asynchronous-unwind-tables
+# Keep the target defaults on Windows. longjmp() can require unwind
+# information when a comparison fails inside qsort().
+if {![have-feature windows]} {
+    cc-with {} {
+        cc-check-flags -fno-unwind-tables -fno-asynchronous-unwind-tables
+    }
 }
 if {[opt-bool coverage]} {
     if {[cctest -link 1 -cflags --coverage]} {
