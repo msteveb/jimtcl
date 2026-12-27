@@ -103,6 +103,8 @@ static time_t jim_timegm(const struct tm *tm)
     return days * 24 * 60 * 60 + secs;
 }
 
+char *strptime(const char *restrict s, const char *restrict format,
+                    struct tm *restrict tm);
 static int clock_cmd_scan(Jim_Interp *interp, int argc, Jim_Obj *const *argv)
 {
     char *pt;

@@ -22,10 +22,12 @@
 
 #include <string.h>
 #include <ctype.h>
+#include <unistd.h>
 
 #include "jimautoconf.h"
 #include <jim.h>
 
+int execvpe(const char *file, char *const argv[], char *const envp[]);
 #if (!(defined(HAVE_VFORK) || defined(HAVE_FORK)) || !defined(HAVE_WAITPID)) && !defined(__MINGW32__)
 /* Poor man's implementation of exec with system()
  * The system() call *may* do command line redirection, etc.
